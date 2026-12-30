@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Free educational tools for industrial instrumentation and process control.">
+  <title>Instrumentation Toolkit</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand-mark" aria-hidden="true">IT</div>
+    <div>
+      <h1>Instrumentation Toolkit</h1>
+      <p>Practical tools for measurement and process control</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <span class="eyebrow">OPEN-SOURCE ENGINEERING TOOL</span>
+      <h2>4–20 mA signal converter</h2>
+      <p>Convert a measured loop current into an engineering value using the transmitter's configured range.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="converter-title">
+      <h3 id="converter-title">Signal scaling</h3>
+      <div class="grid">
+        <label>
+          Lower range value (LRV)
+          <input id="lrv" type="number" step="any" value="0">
+        </label>
+        <label>
+          Upper range value (URV)
+          <input id="urv" type="number" step="any" value="100">
+        </label>
+        <label>
+          Engineering unit
+          <input id="unit" type="text" maxlength="12" value="bar" placeholder="e.g. bar, °C, m³/h">
+        </label>
+        <label>
+          Loop current (mA)
+          <input id="current" type="number" step="any" min="0" max="24" value="12">
+        </label>
+      </div>
+
+      <div class="result" aria-live="polite">
+        <span class="result-label">Calculated process value</span>
+        <output id="value">50.00 bar</output>
+        <p id="status">12.00 mA · 50.00% of span</p>
+      </div>
+      <p id="error" class="error" role="alert"></p>
+      <p class="formula">Value = LRV + ((mA − 4) / 16) × (URV − LRV)</p>
+    </section>
+
+    <section class="panel notes">
+      <h3>How it works</h3>
+      <ul>
+        <li>4 mA represents 0% of the configured measurement span.</li>
+        <li>20 mA represents 100% of the configured measurement span.</li>
+        <li>12 mA represents 50% of the span.</li>
+        <li>Values below 4 mA or above 20 mA are shown as out-of-range loop readings.</li>
+      </ul>
+    </section>
+
+    <section class="notice">
+      <strong>Educational use only.</strong>
+      This tool is intended for learning and quick checks. Always verify calculations, transmitter configuration, wiring, and calibration procedures against the manufacturer's documentation and site-approved practices. Do not use this page as a safety instrumented function or as the sole basis for operational decisions.
+    </section>
+  </main>
+
+  <footer>Open-source project · Built for learning · No data is sent anywhere</footer>
+  <script src="app.js"></script>
+</body>
+</html>
